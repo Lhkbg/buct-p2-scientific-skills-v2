@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "description": "READABLE SYNTHETIC TEMPLATE: replace names and every rule using the actual task, dictionary, units, and workorder; this is not an official answer.",
+  "aggregate_transcription": true,
+  "workorder": ["decode", "parse", "normalize", "classify", "convert_units", "precision", "qc", "duplicates", "export"],
+  "input": {
+    "encoding": "utf-8-sig",
+    "encoding_candidates": ["utf-8-sig", "utf-8", "gb18030"],
+    "delimiter": ",",
+    "malformed_rows": "error"
+  },
+  "tokens": {
+    "missing_tokens": ["", "NA", "N/A", "null"],
+    "not_detected_tokens": ["ND", "N.D.", "not detected"],
+    "below_limit_tokens": ["<LOD", "<LOQ", "BD", "below limit"],
+    "above_limit_tokens": [">ULOQ", "above limit"],
+    "invalid_tokens": ["#VALUE!", "#REF!", "#DIV/0!", "#NUM!", "#NAME?"],
+    "not_applicable_tokens": ["not applicable"]
+  },
+  "keys": {"primary": ["record_id"]},
+  "duplicates": {
+    "retention": "keep_all",
+    "near": {
+      "keys": [],
+      "compare_fields": [],
+      "numeric_tolerances": {},
+      "text_casefold": true,
+      "match_missing": false
+    }
+  },
+  "fields": {
+    "record_id": {
+      "source": "record_id",
+      "type": "string",
+      "description": "REPLACE WITH DECLARED SEMANTICS",
+      "semantic_role": "primary key only if explicitly declared",
+      "required": true,
+      "trim": true,
+      "unicode_normalize": "NFC"
+    },
+    "measurement": {
+      "source": "reported_value",
+      "type": "decimal",
+      "description": "REPLACE: one transcribed aggregate cell, not a replicate",
+      "unit_field": "reported_unit",
+      "target_unit": "REPLACE_TARGET_UNIT",
+      "unit_conversions": {
+        "REPLACE_SOURCE_UNIT": {"factor": "1", "offset": "0"}
+      },
+      "decimal_places": 3,
+      "rounding": "ROUND_HALF_EVEN",
+      "min": "0",
+      "max": "100",
+      "out_of_range_severity": "warning",
+      "decimal_separator": ".",
+      "thousands_separator": null
+    }
+  },
+  "extra_fields": "preserve"
+}
