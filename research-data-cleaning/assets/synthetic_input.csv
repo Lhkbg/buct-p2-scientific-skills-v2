@@ -1,0 +1,9 @@
+sample_id,analyte,result,unit,batch,comment,optional
+S01,A,1.2345,mg/kg,B1,near,NA
+S02,A,ND,mg/kg,B1,,NA
+S03,A,<0.010,mg/kg,B1,,NA
+S04,A,0,mg/kg,B1,,NA
+S05,A,2.000,g/kg,B1,,NA
+S05,A,2.000,g/kg,B1,,NA
+S06,A,NA,mg/kg,B1,,NA
+S07,A,1.2349,mg/kg,B1,near,NA
