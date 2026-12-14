@@ -1,0 +1,48 @@
+{
+  "plan_version": "1.0",
+  "analysis_id": "synthetic_group_demo",
+  "case_id": "SYNTHETIC_DEMO_NOT_EVIDENCE",
+  "input": {
+    "id": "synthetic_observations",
+    "path": "synthetic_observations.csv",
+    "format": "csv"
+  },
+  "alignment": {
+    "columns": {
+      "sample_id": "sample_id",
+      "group": "condition",
+      "response": "response",
+      "batch": "batch"
+    },
+    "required": ["sample_id", "condition", "response"]
+  },
+  "data_dictionary": {
+    "sample_id": {"type": "string", "role": "identifier", "description": "Synthetic row identifier"},
+    "condition": {"type": "categorical", "role": "assigned_example_group", "description": "Synthetic label; not a causal design"},
+    "response": {"type": "numeric", "role": "outcome", "unit": "arbitrary_unit", "description": "Invented numeric response"},
+    "batch": {"type": "categorical", "role": "batch", "description": "Synthetic batch label"}
+  },
+  "cleaning": [
+    {"id": "trim_condition", "action": "trim", "columns": ["condition"]},
+    {"id": "cast_response", "action": "to_numeric", "columns": ["response"], "on_invalid": "error"},
+    {"id": "require_analysis_fields", "action": "drop_missing", "columns": ["sample_id", "condition", "response"]}
+  ],
+  "analyses": [
+    {"id": "response_description", "type": "describe", "columns": ["response"], "mean_ci": true},
+    {"id": "condition_comparison", "type": "group_summary", "group_by": "condition", "columns": ["response"], "group_order": ["control", "treated"], "mean_ci": true, "welch": true, "estimand": "Population mean synthetic response difference, control minus treated; synthetic software demonstration only"},
+    {"id": "response_histogram", "type": "histogram", "columns": ["response"], "bins": 5}
+  ],
+  "tables": [
+    {"id": "descriptives", "analysis": "response_description", "kind": "describe", "output": "tables/descriptives.csv"},
+    {"id": "group_summary", "analysis": "condition_comparison", "kind": "group_summary", "output": "tables/group_summary.csv"},
+    {"id": "welch_test", "analysis": "condition_comparison", "kind": "welch_tests", "output": "tables/welch_test.csv"}
+  ],
+  "figures": [
+    {"id": "condition_means", "analysis": "condition_comparison", "kind": "group_means", "column": "response", "output": "figures/condition_means.png", "title": "Synthetic observed means (95% CI)", "ylabel": "Response (arbitrary unit)"},
+    {"id": "response_distribution", "analysis": "response_histogram", "kind": "histogram", "column": "response", "output": "figures/response_distribution.png", "title": "Synthetic response distribution", "xlabel": "Response (arbitrary unit)"}
+  ],
+  "report": {
+    "template": "../assets/report.template.md",
+    "title": "Explicitly synthetic pipeline example — not scientific evidence"
+  }
+}
