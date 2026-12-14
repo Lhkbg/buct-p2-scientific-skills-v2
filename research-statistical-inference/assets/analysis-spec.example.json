@@ -1,0 +1,35 @@
+{
+  "correction": "holm",
+  "bootstrap": 500,
+  "seed": 20261213,
+  "alpha": 0.05,
+  "missing_tokens": ["", "NA", "ND", "<LOD"],
+  "analyses": [
+    {
+      "id": "primary_synthetic_example",
+      "estimand": "Difference in mean synthetic response between the listed treatment and control records; not a substantive research conclusion",
+      "outcome": "response",
+      "group": "arm",
+      "unit": "participant_id",
+      "unit_label": "synthetic response units",
+      "design": "independent",
+      "method": "welch_t",
+      "group_order": ["control", "treatment"],
+      "alternative": "two-sided",
+      "family": "synthetic_endpoints"
+    },
+    {
+      "id": "secondary_synthetic_example",
+      "estimand": "Difference in mean synthetic secondary score between the listed treatment and control records",
+      "outcome": "secondary",
+      "group": "arm",
+      "unit": "participant_id",
+      "unit_label": "synthetic secondary units",
+      "design": "independent",
+      "method": "welch_t",
+      "group_order": ["control", "treatment"],
+      "alternative": "two-sided",
+      "family": "synthetic_endpoints"
+    }
+  ]
+}
