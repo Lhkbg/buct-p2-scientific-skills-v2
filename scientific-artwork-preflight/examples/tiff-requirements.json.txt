@@ -1,0 +1,13 @@
+{
+  "file_name": "synthetic-cmyk.tiff",
+  "width": 3.5,
+  "height": 2.5,
+  "units": "in",
+  "dpi": 600,
+  "color_mode": "CMYK",
+  "compression": "lzw",
+  "transparent": false,
+  "max_file_size_mb": 20,
+  "preview_dpi": 144,
+  "timeout_seconds": 90
+}
