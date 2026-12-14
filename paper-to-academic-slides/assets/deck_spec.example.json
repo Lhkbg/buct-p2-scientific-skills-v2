@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-demo-not-a-scientific-answer",
+  "source": {
+    "source_id": "synthetic-paper",
+    "path": "synthetic-paper.pdf",
+    "sha256": "REPLACE_WITH_ACTUAL_LOWERCASE_SHA256",
+    "citation": "Synthetic source; replace with verified citation or state unknown"
+  },
+  "audience": "Synthetic graduate journal club",
+  "time_minutes": 6,
+  "slide_count": 3,
+  "language": "en",
+  "template": null,
+  "starting_deck": null,
+  "starting_deck_mode": "replace",
+  "slides": [
+    {
+      "id": "s01",
+      "role": "title",
+      "title": "A synthetic comparison motivates source-bounded interpretation",
+      "claim": "Frame the question without adding results.",
+      "layout": "Title and Content",
+      "bullets": ["Question and scope come only from the synthetic source."],
+      "evidence": [
+        {
+          "id": "s01-e1",
+          "source_id": "synthetic-paper",
+          "paper_page": 1,
+          "section": "Introduction",
+          "original_wording": "This synthetic study compares two explicitly simulated conditions.",
+          "data": null,
+          "figure": null,
+          "table": null,
+          "locator": "page 1, Introduction"
+        }
+      ],
+      "assets": [],
+      "notes": "Open by defining the comparison and its synthetic scope; do not anticipate the effect direction.",
+      "transition": "Move from the question to the measurement that answers it.",
+      "caveats": ["All values and the source are synthetic."]
+    },
+    {
+      "id": "s02",
+      "role": "results",
+      "title": "The synthetic treatment mean is 42% higher than control",
+      "claim": "Report only the source-supported contrast, without causal extension.",
+      "layout": "Title and Content",
+      "bullets": ["The source reports a 42% difference under its synthetic conditions."],
+      "evidence": [
+        {
+          "id": "s02-e1",
+          "source_id": "synthetic-paper",
+          "paper_page": 2,
+          "section": "Results",
+          "original_wording": "The simulated treatment mean is 42% higher than the simulated control mean.",
+          "data": {"difference_percent": 42, "units": "%", "replicates": "not supplied"},
+          "figure": "1",
+          "table": null,
+          "locator": "page 2, Results, Figure 1"
+        }
+      ],
+      "assets": [
+        {
+          "kind": "figure",
+          "path": "synthetic-original.png",
+          "evidence_ids": ["s02-e1"],
+          "alt_text": "Original synthetic quantitative comparison; not redrawn",
+          "caption": "Original source Figure 1; synthetic values only.",
+          "bbox": [6.65, 1.5, 5.95, 4.6]
+        }
+      ],
+      "notes": "Describe the displayed contrast, then explicitly stop at the synthetic conditions; the source supplies no uncertainty interval.",
+      "transition": "Next, separate the reported contrast from what cannot be inferred.",
+      "caveats": ["No uncertainty interval or real-world causal claim is available."]
+    },
+    {
+      "id": "s03",
+      "role": "limitations",
+      "title": "The synthetic source supports description, not generalization",
+      "claim": "Close with the source-bounded limitation rather than a new claim.",
+      "layout": "Title and Content",
+      "bullets": ["Generalization and causal interpretation remain unsupported."],
+      "evidence": [
+        {
+          "id": "s03-e1",
+          "source_id": "synthetic-paper",
+          "paper_page": 3,
+          "section": "Limitations",
+          "original_wording": "No inference beyond these simulated conditions is supported.",
+          "data": null,
+          "figure": null,
+          "table": null,
+          "locator": "page 3, Limitations"
+        }
+      ],
+      "assets": [],
+      "notes": "Pause on the limitation and invite questions about interpretation rather than implying validation.",
+      "transition": "End with questions bounded by the same limitation.",
+      "caveats": ["This example is synthetic and is not a formal scientific answer."]
+    }
+  ]
+}
