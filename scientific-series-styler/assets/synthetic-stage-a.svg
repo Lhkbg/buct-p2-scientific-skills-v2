@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+  <!-- Synthetic example only; not scientific evidence. -->
+  <g id="nodes">
+    <rect id="a1" x="20" y="40" width="70" height="50" rx="8" fill="muted" stroke="primary"/>
+    <rect id="a2" x="145" y="40" width="70" height="50" rx="8" fill="muted" stroke="primary"/>
+    <path id="internal" d="M90 65 L145 65" fill="none" stroke="primary"/>
+  </g>
+  <text id="source-label" x="120" y="125" text-anchor="middle" fill="text">Input</text>
+</svg>
