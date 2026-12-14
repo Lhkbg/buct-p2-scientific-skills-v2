@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <!-- Synthetic example only; replacement strings are not translations to reuse. -->
+  <rect id="panel" x="10" y="10" width="620" height="340" fill="#FFFFFF" stroke="#334155"/>
+  <path id="non-target-arrow" d="M90 250 L520 250" fill="none" stroke="#2563A6" stroke-width="3"/>
+  <circle id="non-target-node" cx="90" cy="250" r="18" fill="#DCE6EF"/>
+  <text id="title" x="60" y="80" font-family="DejaVu Sans" font-size="28" fill="#17202A">Membrane potential</text>
+  <text id="fixed-note" x="60" y="310" font-family="DejaVu Sans" font-size="16">Synthetic control</text>
+</svg>
