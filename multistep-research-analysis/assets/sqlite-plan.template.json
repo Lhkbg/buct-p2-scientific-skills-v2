@@ -1,0 +1,89 @@
+{
+  "plan_version": "1.0",
+  "analysis_id": "replace_sqlite_analysis_id",
+  "case_id": "REPLACE_CASE_ID",
+  "input": {
+    "id": "observations",
+    "path": "REPLACE.sqlite",
+    "format": "sqlite",
+    "query": "SELECT source_field_name, source_group FROM observations"
+  },
+  "alignment": {
+    "columns": {
+      "source_field_name": "canonical_field_name",
+      "source_group": "group"
+    },
+    "required": ["canonical_field_name", "group"]
+  },
+  "data_dictionary": {
+    "canonical_field_name": {
+      "type": "numeric",
+      "role": "outcome",
+      "unit": null,
+      "description": "REPLACE"
+    },
+    "group": {
+      "type": "categorical",
+      "role": "grouping",
+      "description": "REPLACE"
+    }
+  },
+  "cleaning": [
+    {
+      "id": "trim_group",
+      "action": "trim",
+      "columns": ["group"]
+    },
+    {
+      "id": "cast_outcome",
+      "action": "to_numeric",
+      "columns": ["canonical_field_name"],
+      "on_invalid": "error"
+    },
+    {
+      "id": "complete_pair",
+      "action": "drop_missing",
+      "columns": ["canonical_field_name", "group"]
+    }
+  ],
+  "analyses": [
+    {
+      "id": "group_comparison",
+      "type": "group_summary",
+      "group_by": "group",
+      "columns": ["canonical_field_name"],
+      "mean_ci": true,
+      "welch": true,
+      "estimand": "REPLACE_WITH_EXPLICIT_POPULATION_MEAN_DIFFERENCE_AND_DIRECTION"
+    }
+  ],
+  "tables": [
+    {
+      "id": "groups",
+      "analysis": "group_comparison",
+      "kind": "group_summary",
+      "output": "tables/groups.csv"
+    },
+    {
+      "id": "welch",
+      "analysis": "group_comparison",
+      "kind": "welch_tests",
+      "output": "tables/welch.csv"
+    }
+  ],
+  "figures": [
+    {
+      "id": "group_means",
+      "analysis": "group_comparison",
+      "kind": "group_means",
+      "column": "canonical_field_name",
+      "output": "figures/group_means.png",
+      "title": "Observed group means with 95% CI",
+      "ylabel": "Outcome"
+    }
+  ],
+  "report": {
+    "template": "report.template.md",
+    "title": "SQLite scientific data analysis"
+  }
+}
