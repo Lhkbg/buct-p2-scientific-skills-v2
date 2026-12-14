@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "synthetic_example": true,
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "target_language": "zh-CN",
+  "font": {
+    "family": "Noto Sans CJK SC",
+    "file": "/absolute/path/to/confirmed/font.ttc",
+    "index": 2,
+    "size": 28,
+    "min_size": 16,
+    "line_spacing": 1.2,
+    "fill": "#17202A"
+  },
+  "labels": [
+    {
+      "id": "title_zh",
+      "original": "Membrane potential",
+      "target": "膜电位（ΔΨm）",
+      "object_id": "title",
+      "location": {"x": 60, "y": 80},
+      "language_version": "zh-CN",
+      "edit_mask": {"x": 45, "y": 35, "width": 520, "height": 90},
+      "anchor": "start",
+      "vertical_align": "middle"
+    }
+  ]
+}
