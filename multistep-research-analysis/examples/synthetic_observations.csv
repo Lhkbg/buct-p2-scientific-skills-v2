@@ -1,0 +1,13 @@
+sample_id,group,response,batch
+s01,control,9.8,b1
+s02,control,10.4,b1
+s03,control,11.1,b1
+s04,control,10.7,b2
+s05,control,9.9,b2
+s06,control,10.6,b2
+s07,treated,11.9,b1
+s08,treated,12.4,b1
+s09,treated,13.0,b1
+s10,treated,12.1,b2
+s11,treated,11.7,b2
+s12,treated,12.8,b2
