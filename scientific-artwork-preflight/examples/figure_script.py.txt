@@ -1,0 +1,14 @@
+# Synthetic example only. Save the code portion as figure_script.py outside the Skill to run it.
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def make_figure():
+    x = np.linspace(0.0, 2.0 * np.pi, 240)
+    fig, ax = plt.subplots()
+    ax.plot(x, np.sin(x), color="#176B87", linewidth=1.2, label="sin(x)")
+    ax.axhline(0.0, color="#444444", linewidth=0.7)
+    ax.set(xlabel="Angle (rad)", ylabel="Response", title="Synthetic test data")
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    return fig
