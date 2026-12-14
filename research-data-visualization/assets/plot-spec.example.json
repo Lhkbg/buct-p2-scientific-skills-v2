@@ -1,0 +1,37 @@
+{
+  "chart": "scatter",
+  "synthetic": true,
+  "purpose": "Compare synthetic response trajectories while retaining a zero, a left-censored threshold, and a missing measurement as distinct states",
+  "title": "Synthetic response by arm and assay",
+  "context": "Error bars are supplied with each synthetic record; no inferential claim is intended.",
+  "missing_tokens": ["", "NA", "ND", "<LOD"],
+  "fields": {
+    "x": "time",
+    "y": "response",
+    "group": "arm",
+    "panel": "assay"
+  },
+  "axes": {
+    "x_label": "Time",
+    "x_unit": "day",
+    "y_label": "Response",
+    "y_unit": "synthetic units",
+    "x_scale": "linear",
+    "y_scale": "linear"
+  },
+  "uncertainty": {
+    "field": "se",
+    "definition": "Error bars show ±1 standard error supplied in the synthetic se field",
+    "multiplier": 1
+  },
+  "censoring": {
+    "field": "record_status",
+    "observed": ["observed"],
+    "left": ["left"],
+    "right": ["right"],
+    "missing": ["missing"]
+  },
+  "panel_columns": 2,
+  "figsize": [10, 4.5],
+  "x_tick_rotation": 0
+}
