@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-scoped-edit-not-a-scientific-answer",
+  "base_sha256": "REPLACE_WITH_ACTUAL_BASE_DECK_SHA256",
+  "operations": [
+    {
+      "id": "wording-01",
+      "op": "replace_text",
+      "slide": 2,
+      "shape_id": 2,
+      "expected_text": "The synthetic treatment mean is 42% higher than control",
+      "new_text": "The source reports a 42% higher synthetic treatment mean"
+    },
+    {
+      "id": "figure-01",
+      "op": "replace_figure",
+      "slide": 2,
+      "shape_id": 4,
+      "path": "synthetic-replacement.png",
+      "alt_text": "Original replacement source figure; not generatively redrawn",
+      "evidence": {
+        "source_id": "synthetic-paper",
+        "paper_page": 2,
+        "section": "Results",
+        "figure": "1",
+        "table": null,
+        "original_wording": "The simulated treatment mean is 42% higher than the simulated control mean.",
+        "data": {"difference_percent": 42, "units": "%"},
+        "locator": "page 2, Results, Figure 1"
+      }
+    },
+    {
+      "id": "notes-01",
+      "op": "add_notes",
+      "slide": 2,
+      "append": true,
+      "text": "Scoped edit note: the replacement preserves the original quantitative image and its page-level evidence; no uncertainty interval is supplied."
+    }
+  ]
+}
