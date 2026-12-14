@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-template-adaptation-not-a-scientific-answer",
+  "base_sha256": "REPLACE_WITH_ACTUAL_STARTING_DECK_SHA256",
+  "template_sha256": "REPLACE_WITH_ACTUAL_TEMPLATE_SHA256",
+  "footer": {
+    "text": "Synthetic journal club | source-bounded",
+    "include_page_numbers": true,
+    "font_size": 9,
+    "color": "667788"
+  },
+  "text_overflow": {
+    "enabled": true,
+    "allow_reduction": true,
+    "min_font_size": 16
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "layout": "Blank",
+      "inherit_placeholder_geometry": true,
+      "fit_figures": true,
+      "slide_size": {"mode": "contain"},
+      "title_style": {"font": "Aptos Display", "font_size": 24, "min_font_size": 22, "color": "17365D"},
+      "body_style": {"font": "Aptos", "font_size": 20, "min_font_size": 16, "color": "222222"},
+      "evidence": [
+        {
+          "source_id": "synthetic-paper",
+          "paper_page": 1,
+          "section": "Introduction",
+          "original_wording": "This synthetic study compares two explicitly simulated conditions.",
+          "figure": null,
+          "table": null,
+          "data": null
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "layout": "Blank",
+      "inherit_placeholder_geometry": true,
+      "fit_figures": true,
+      "slide_size": {"mode": "contain"},
+      "title_style": {"font": "Aptos Display", "font_size": 24, "min_font_size": 22, "color": "17365D"},
+      "body_style": {"font": "Aptos", "font_size": 20, "min_font_size": 16, "color": "222222"},
+      "evidence": [
+        {
+          "source_id": "synthetic-paper",
+          "paper_page": 2,
+          "section": "Results",
+          "figure": "1",
+          "table": null,
+          "original_wording": "The simulated treatment mean is 42% higher than the simulated control mean.",
+          "data": {"difference_percent": 42, "units": "%"}
+        }
+      ]
+    }
+  ]
+}
