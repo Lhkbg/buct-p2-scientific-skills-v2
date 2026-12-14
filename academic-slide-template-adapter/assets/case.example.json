@@ -1,0 +1,58 @@
+{
+  "case_id": "synthetic-cross-master-contract-not-a-scientific-answer",
+  "output_contract": {
+    "fields": [
+      {
+        "name": "identifier",
+        "role": "case_id",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "run_state",
+        "role": "status",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "deck_file",
+        "role": "pptx",
+        "type": "string",
+        "required": true,
+        "path": "nested/delivery/final adapted.pptx"
+      },
+      {
+        "name": "validation_report",
+        "role": "validation",
+        "type": "string",
+        "required": true,
+        "path": "reports/final validation.json"
+      },
+      {
+        "name": "evidence_file",
+        "role": "evidence",
+        "type": "string",
+        "required": true,
+        "path": "records/evidence.json"
+      },
+      {
+        "name": "issues",
+        "role": "errors",
+        "type": "array",
+        "required": true
+      },
+      {
+        "name": "provenance",
+        "role": "sources",
+        "type": "array",
+        "required": true
+      },
+      {
+        "name": "contract_check",
+        "role": "contract_validation",
+        "type": "object",
+        "required": false
+      }
+    ]
+  }
+}
