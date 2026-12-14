@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "description": "SYNTHETIC example only; replace every semantic, token, key, unit, and QC rule from the actual workorder and dictionary.",
+  "aggregate_transcription": true,
+  "workorder": ["decode", "parse", "normalize", "classify", "convert_units", "precision", "qc", "duplicates", "export"],
+  "input": {
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "malformed_rows": "error"
+  },
+  "keys": {
+    "primary": ["sample_id", "analyte"]
+  },
+  "duplicates": {
+    "retention": "first",
+    "near": {
+      "keys": ["note"],
+      "compare_fields": ["value"],
+      "numeric_tolerances": {"value": "0.0001"},
+      "text_casefold": true,
+      "match_missing": false
+    }
+  },
+  "fields": {
+    "sample_id": {
+      "source": "sample_id",
+      "type": "string",
+      "semantic_role": "declared synthetic record key",
+      "required": true,
+      "trim": true
+    },
+    "analyte": {
+      "source": "analyte",
+      "type": "categorical",
+      "allowed_values": ["A", "B"],
+      "casefold": false,
+      "required": true
+    },
+    "value": {
+      "source": "result",
+      "type": "decimal",
+      "semantic_role": "published synthetic aggregate cell, not a raw replicate",
+      "unit_field": "unit",
+      "target_unit": "g/kg",
+      "unit_conversions": {
+        "mg/kg": {"factor": "0.001", "offset": "0"},
+        "g/kg": {"factor": "1000", "offset": "0"}
+      },
+      "decimal_places": 4,
+      "rounding": "ROUND_HALF_EVEN",
+      "min": "0",
+      "max": "5000",
+      "out_of_range_severity": "warning"
+    },
+    "batch": {
+      "source": "batch",
+      "type": "string"
+    },
+    "note": {
+      "source": "comment",
+      "type": "string",
+      "trim": true,
+      "unicode_normalize": "NFC"
+    },
+    "optional": {
+      "source": "optional",
+      "type": "string"
+    }
+  },
+  "extra_fields": "preserve"
+}
