@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "synthetic_example": true,
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "target_language": "zh-CN",
+  "editable_output_required": false,
+  "font": {
+    "family": "Noto Sans CJK SC",
+    "file": "/absolute/path/to/confirmed/font.ttc",
+    "index": 2,
+    "size": 28,
+    "min_size": 16,
+    "line_spacing": 1.2,
+    "fill": "#17202A"
+  },
+  "background": {
+    "mode": "sample",
+    "sample_rect": {"x": 10, "y": 10, "width": 20, "height": 20}
+  },
+  "labels": [
+    {
+      "id": "raster_title_zh",
+      "original": "Authoritative original raster label",
+      "target": "膜电位（ΔΨm）\n第二行 42 µm",
+      "location": {"x": 60, "y": 80},
+      "language_version": "zh-CN",
+      "edit_mask": {"x": 45, "y": 35, "width": 520, "height": 90},
+      "anchor": "start",
+      "vertical_align": "middle",
+      "rotation": 0
+    }
+  ]
+}
