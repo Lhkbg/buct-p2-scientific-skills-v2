@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "synthetic_example": true,
+  "case_id": "synthetic-series-example",
+  "asset_mode": "native_only",
+  "output_filename": "series.svg",
+  "preview_filename": "series.png",
+  "title": "Synthetic two-stage scientific series example",
+  "change": {
+    "operation": "initial",
+    "reason": "synthetic schema demonstration; not a scientific answer"
+  },
+  "canvas": {
+    "width": 800,
+    "height": 360,
+    "orientation": "landscape",
+    "background": "background"
+  },
+  "stages": [
+    {
+      "id": "stage_a",
+      "asset_id": "synthetic_stage_a",
+      "label": "Stage A",
+      "x": 60,
+      "y": 110,
+      "width": 240,
+      "height": 160
+    },
+    {
+      "id": "stage_b",
+      "asset_id": "synthetic_stage_b",
+      "label": "Stage B",
+      "x": 500,
+      "y": 110,
+      "width": 240,
+      "height": 160
+    }
+  ],
+  "connectors": [
+    {
+      "id": "a_to_b",
+      "from": "stage_a",
+      "to": "stage_b",
+      "label": "process",
+      "route": "straight",
+      "directed": true,
+      "color": "primary"
+    }
+  ],
+  "labels": [],
+  "invariants": {
+    "stage_count": 2,
+    "stage_order": ["stage_a", "stage_b"],
+    "connector_ids": ["a_to_b"],
+    "asset_use_counts": {"synthetic_stage_a": 1, "synthetic_stage_b": 1},
+    "object_counts": {
+      "stage_a": {"rect": 2, "path": 1, "text": 1},
+      "stage_b": {"circle": 2, "text": 1}
+    },
+    "required_text": ["Input", "Output", "Stage A", "Stage B", "process"]
+  }
+}
