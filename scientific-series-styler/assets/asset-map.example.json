@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "synthetic_example": true,
+  "assets": [
+    {
+      "id": "synthetic_stage_a",
+      "path": "synthetic-stage-a.svg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "stage",
+      "source": "synthetic example only; replace with actual provided-asset provenance",
+      "allowed_stages": ["stage_a"],
+      "object_counts": {"rect": 2, "path": 1, "text": 1}
+    },
+    {
+      "id": "synthetic_stage_b",
+      "path": "synthetic-stage-b.svg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "stage",
+      "source": "synthetic example only; replace with actual provided-asset provenance",
+      "allowed_stages": ["stage_b"],
+      "object_counts": {"circle": 2, "text": 1}
+    }
+  ]
+}
