@@ -1,0 +1,18 @@
+{
+  "file_name": "synthetic-vector.pdf",
+  "width": 180,
+  "height": 120,
+  "units": "mm",
+  "dpi": 600,
+  "color_mode": "RGB",
+  "compression": "deflate",
+  "transparent": false,
+  "font_embedding": true,
+  "font_editability": true,
+  "vector_content": true,
+  "min_line_width": 0.5,
+  "line_width_units": "pt",
+  "max_file_size_mb": 10,
+  "preview_dpi": 144,
+  "timeout_seconds": 90
+}
