@@ -1,0 +1,11 @@
+{
+  "file_name": "deliberately-too-large.tiff",
+  "width": 4,
+  "height": 3,
+  "units": "in",
+  "dpi": 600,
+  "color_mode": "RGB",
+  "compression": "none",
+  "transparent": false,
+  "max_bytes": 1000
+}
