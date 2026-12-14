@@ -1,0 +1,76 @@
+{
+  "plan_version": "1.0",
+  "analysis_id": "replace_with_analysis_id",
+  "case_id": "REPLACE_CASE_ID",
+  "input": {
+    "id": "observations",
+    "path": "REPLACE.csv",
+    "format": "csv",
+    "delimiter": ",",
+    "encoding": "utf-8"
+  },
+  "alignment": {
+    "columns": {
+      "source_field_name": "canonical_field_name"
+    },
+    "required": ["canonical_field_name"],
+    "drop_unmapped": false
+  },
+  "data_dictionary": {
+    "canonical_field_name": {
+      "type": "numeric",
+      "role": "outcome",
+      "unit": "REPLACE_OR_null",
+      "description": "Definition, valid range and source meaning"
+    }
+  },
+  "cleaning": [
+    {
+      "id": "cast_outcome",
+      "action": "to_numeric",
+      "columns": ["canonical_field_name"],
+      "on_invalid": "error"
+    },
+    {
+      "id": "require_outcome",
+      "action": "drop_missing",
+      "columns": ["canonical_field_name"]
+    }
+  ],
+  "analyses": [
+    {
+      "id": "descriptives",
+      "type": "describe",
+      "columns": ["canonical_field_name"]
+    },
+    {
+      "id": "distribution",
+      "type": "histogram",
+      "columns": ["canonical_field_name"],
+      "bins": 10
+    }
+  ],
+  "tables": [
+    {
+      "id": "descriptives",
+      "analysis": "descriptives",
+      "kind": "describe",
+      "output": "tables/descriptives.csv"
+    }
+  ],
+  "figures": [
+    {
+      "id": "outcome_distribution",
+      "analysis": "distribution",
+      "kind": "histogram",
+      "column": "canonical_field_name",
+      "output": "figures/outcome_distribution.png",
+      "title": "Outcome distribution",
+      "xlabel": "Outcome"
+    }
+  ],
+  "report": {
+    "template": "report.template.md",
+    "title": "Scientific data analysis"
+  }
+}
